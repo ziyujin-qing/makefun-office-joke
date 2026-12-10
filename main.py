@@ -13,6 +13,9 @@ JOKE = (
 
 
 def main():
+    # Gate: exactly one sentence, 1-199 characters, as the scorer requires.
+    assert 1 <= len(JOKE) <= 199, f"joke is {len(JOKE)} chars, must be 1-199"
+    assert JOKE.count(".") == 1 and JOKE.endswith("."), "joke must be one sentence"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(JOKE)
